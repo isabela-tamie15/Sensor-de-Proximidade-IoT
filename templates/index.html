@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simulação IoT</title>
+  <style>
+    .led {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: inline-block;
+        margin: 10px;
+        background-color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Sensor de Proximidade (Simulado)</h2>
+
+<form method="POST">
+
+  <label>Distância (cm):</label>
+  <input type="number" name="distancia" value="{{ distancia }}" min="0" max="100">
+  <button type="submit">Atualizar</button>
+
+</form>
+
+<br>
+
+<div class="led"
+     style="background-color: {{ 'green' if led_verde else 'gray' }}"></div>
+
+<div class="led"
+     style="background-color: {{ 'yellow' if led_amarelo else 'gray' }}"></div>
+
+<div class="led"
+     style="background-color: {{ 'red' if led_vermelho else 'gray' }}"></div>
+
+<h3>
+  {% if motor %}
+  Motor LIGADO (Relé acionado)
+  {% else %}
+  Motor desligado
+  {% endif %}
+</h3>
+
+</body>
+</html>
